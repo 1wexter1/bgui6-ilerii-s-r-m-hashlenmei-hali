@@ -1,0 +1,103 @@
+/* Paletler themes.js içinde. Okuyucunun --reader-* değerleri bağımsızdır. */
+:root[data-theme] {
+  --surface-light:color-mix(in srgb,var(--surface),var(--text) 6%);
+  --surface-hover:color-mix(in srgb,var(--surface),var(--accent) 12%);
+  --accent-light:color-mix(in srgb,var(--accent),var(--text) 30%);
+  --border:color-mix(in srgb,var(--surface),var(--text) 18%);
+  --danger:#ed998f;
+  --fill:var(--accent);
+  --heading:Georgia,serif;
+  --scheme:dark;
+}
+:root:is([data-theme=beton],[data-theme=sepya]) {--scheme:light;--danger:#982e2b}
+:root[data-theme=saray] {--fill:linear-gradient(115deg,#efdaa9,#d4ad70)}
+:root[data-theme=grafit] {--fill:linear-gradient(#fff,#d5d5d8)}
+:root[data-theme=krom] {--fill:linear-gradient(155deg,#fff,#a1a8b4 65%,#e0e3e7)}
+:root:is([data-theme=grafit],[data-theme=krom],[data-theme=gece],[data-theme=beton]) {--heading:"Segoe UI",sans-serif}
+.sidebar,.book-cover,.book-cover-image,.modal,.sidebar-note {background:var(--surface);border-color:var(--border)}
+.nav-link:hover,.nav-link.active,.category-button:hover,.category-button.active,.upload-area:hover {background:var(--surface-hover);color:var(--text)}
+.sidebar-note p,.version,.breadcrumb-separator,.welcome-description,.search-box input::placeholder,.footer,.upload-area small,.book-cover-fallback>span:last-child {color:var(--muted)}
+.welcome-section,.book-cover-fallback {
+  background:radial-gradient(ellipse at 86% 44%,var(--surface-hover),transparent 60%),var(--surface);
+  color:var(--text);border-color:var(--border)
+}
+.welcome-section h1,.book-title,.modal label,.form-group label {color:var(--text)}
+.welcome-decoration,.cover-fallback-category {color:var(--accent)}
+.decoration-circle,.decoration-circle::before,.decoration-circle::after {border-color:currentColor}
+.delete-book,.delete-book:hover {color:var(--danger)}
+.form-group :is(input,textarea,select),.upload-area {background:var(--surface-light);color:var(--text);color-scheme:var(--scheme)}
+.form-group :is(input,textarea)::placeholder {color:var(--muted)}
+.brand,.welcome-section h1,.section-heading h2,.modal-header h2,#accountHeading,#themePanel h2 {font-family:var(--heading)}
+[data-theme=bordo] .welcome-section h1 {font-style:italic}
+[data-theme=krom] .book-card {background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:10px}
+[data-theme=grafit] .category-button {border-radius:8px}
+[data-theme=beton] .category-button {border-radius:3px}
+:is([data-theme=beton],[data-theme=gece],[data-theme=krom]) .category-button.active {background:var(--accent);color:var(--on-accent)}
+#accountModal {--gold:var(--accent);color:var(--text);background:var(--surface);border-color:var(--border);color-scheme:var(--scheme)}
+#accountModal .exlibris {background:radial-gradient(ellipse,var(--surface-hover),var(--bg));outline-color:var(--border)}
+#accountModal p {color:var(--muted)}
+#accountModal #accountMessage:not(:empty) {color:var(--accent);background:var(--surface-hover)}
+#accountModal label {color:var(--text)}
+#accountModal input {background:var(--bg);color:var(--text);border-color:var(--border)}
+.topbar-actions button,#accountModal button[type=submit],.form-actions button,.search-box {
+  border-radius:var(--radius);transition:transform .18s,background-color .18s,box-shadow .18s
+}
+.topbar-actions button,.topbar-actions #accountOpen {
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  min-height:42px;padding:0 15px;border-radius:var(--radius);border:1px solid var(--border);
+  color:var(--text);background:var(--surface);font:600 13px "Segoe UI",sans-serif;white-space:nowrap
+}
+.topbar-actions button:hover,.topbar-actions #accountOpen:hover {background:var(--surface-hover);border-color:var(--accent)}
+#accountName {max-width:12ch;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.topbar-actions #openModal,#accountModal button[type=submit],.form-actions .modal-done-button {
+  background:var(--fill);color:var(--on-accent);border:1px solid transparent;
+  box-shadow:inset 0 1px #fff3,0 3px 8px #0002
+}
+[data-theme=bordo] :is(#openModal,#accountModal button[type=submit],.modal-done-button) {outline:1px solid #783e3980;outline-offset:-5px}
+.topbar-actions #openModal:hover,#accountModal button[type=submit]:hover,.form-actions .modal-done-button:hover {
+  background:var(--fill);transform:translateY(-2px);box-shadow:0 4px 16px color-mix(in srgb,var(--accent) 18%,transparent)
+}
+.topbar-actions button:active {transform:translateY(1px)}
+body:has(#themePanel[open]) {overflow:hidden}
+#themePanel {
+  overflow-y:auto;
+  width:min(600px,94vw);max-height:90dvh;margin:auto;padding:clamp(16px,4vw,32px);
+  border:1px solid var(--border);border-radius:18px;background:var(--surface);color:var(--text);
+  box-shadow:0 30px 90px #0006
+}
+#themePanel::backdrop {background:#08090bc4;backdrop-filter:blur(6px)}
+#themePanel header {display:flex;align-items:center;justify-content:space-between}
+#themePanel h2 {font-size:26px;font-weight:500}
+#themePanel p {color:var(--muted);font-size:13px;margin-top:8px}
+#themeOptions {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:22px 0}
+#themeOptions button {
+  position:relative;text-align:left;background:var(--bg);color:var(--text);padding:6px;
+  border:1px solid var(--border);border-radius:12px;transition:transform .2s
+}
+#themeOptions button:hover {transform:translateY(-2px);border-color:var(--muted)}
+#themeOptions [aria-pressed=true] {border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+#themeOptions [aria-pressed=true]::after {
+  content:"✓";position:absolute;top:10px;right:10px;background:var(--accent);color:var(--on-accent);
+  width:22px;height:22px;display:grid;place-items:center;border-radius:50%
+}
+.themeMini {display:block;position:relative;background:var(--base);height:92px;border-radius:7px;overflow:hidden}
+.themeMini i {position:absolute;inset:0 77% 0 0;background:var(--panel);border-right:1px solid #8884}
+.themeMini i:before {content:"";position:absolute;left:25%;width:50%;height:3px;top:19px;background:var(--tint);box-shadow:0 12px #8887,0 24px #8887}
+.themeMini b {position:absolute;left:32%;top:12px;color:var(--label);font:28px Georgia,serif}
+.themeMini em {position:absolute;left:32%;bottom:16px;width:47%;height:14px;background:var(--tint);border-radius:var(--curve)}
+.themeName {display:block;padding:10px 4px 5px;font:600 13px "Segoe UI",sans-serif}
+:is(#themePanel,.topbar-actions) button:focus-visible {outline:2px solid var(--accent);outline-offset:3px}
+@media(max-width:1050px){.breadcrumb{display:none}.topbar-actions{margin-left:auto}}
+@media(max-width:880px){
+ .topbar-actions{gap:7px}
+ #accountName,.topbar-actions #themeOpen span{display:none}
+ .topbar-actions button,.topbar-actions #accountOpen{padding:0 10px;font-size:12px}
+}
+@media(max-width:560px){
+ #themeOptions{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .themeMini{height:74px}.themeMini em{bottom:9px}
+ .topbar-actions #openModal{font-size:0;gap:0;width:42px}
+ .topbar-actions #openModal span{font-size:19px}
+}
+@media(prefers-reduced-motion:reduce){#themeOptions button,.topbar-actions button,#accountModal button[type=submit]{transition:none}}
+

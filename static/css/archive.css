@@ -1,0 +1,71 @@
+html:has(#archive[open]){overflow:hidden}
+#archive{position:fixed;inset:0;margin:0;width:100%;height:100%;max-width:none;max-height:none;padding:0;border:0;background:var(--bg);color:var(--text);overflow:auto;overscroll-behavior:contain}
+#archive header,.archiveHeading,.archiveActions,.archiveStats{display:flex;align-items:center;justify-content:space-between;gap:12px}
+#archive header{padding:16px 5%;border-bottom:1px solid var(--border);background:var(--surface);font:23px Georgia,serif}
+#archive button{background:transparent;color:var(--text);padding:10px 14px;border:1px solid var(--border);border-radius:4px;cursor:pointer;font:600 14px system-ui}
+#archive button:hover,#archive button:focus-visible,#archive button[aria-pressed=true]{color:var(--accent);border-color:var(--accent)}
+#archive button:disabled{opacity:.55;cursor:default}
+#archive button[aria-pressed=true] svg{fill:currentColor}
+.archiveLayout{width:min(1080px,91%);margin:auto;min-height:calc(100% - 80px);padding:40px 0;display:grid;grid-template-columns:35% minmax(0,1fr);gap:5%;align-items:center;overflow-wrap:anywhere}
+.archiveFrame{display:grid;place-items:center;position:relative;background:var(--surface);border:1px solid var(--border);padding:44px 30px;min-height:460px;align-self:stretch;max-height:620px;margin:auto 0}
+/* Işık yalnızca kapak zemininde kalır. Görsel ve çerçeve özgün renklerini korur. */
+.archiveFrame:has(#archiveCover:not([hidden])){
+    background-image:radial-gradient(ellipse 66% 63% at 50% 48%,
+        color-mix(in srgb,var(--cover-light,var(--accent)) 24%,transparent) 0%,
+        color-mix(in srgb,var(--cover-light,var(--accent)) 15%,transparent) 55%,
+        transparent 100%);
+}
+.archiveFrame:after{content:"";position:absolute;inset:10px;border:1px solid color-mix(in srgb,var(--accent) 35%,transparent)}
+#archiveCover{width:min(100%,275px);max-height:500px;object-fit:contain;filter:drop-shadow(0 16px 15px #0006)}
+#archive section{text-align:center}
+#archiveGenre{font:600 11px system-ui;color:var(--accent);text-transform:uppercase;letter-spacing:.18em}
+#archiveTitle{font:clamp(43px,5vw,71px)/1.07 Georgia,serif;letter-spacing:-.04em;margin:10px 0}
+#archiveAuthor{font:italic 22px Georgia,serif;color:var(--muted)}
+#archiveMeta{display:inline-block;margin:16px auto 22px;padding:4px 11px;border:1px solid var(--border);border-radius:5px;font-size:13px;color:var(--muted)}
+.archiveStats{justify-content:space-around;border-block:1px solid var(--border);padding:18px 0;margin-bottom:24px}
+.archiveStats div{display:grid;grid-template-columns:auto auto;text-align:left;align-items:center;column-gap:9px;color:var(--muted);font:12px system-ui}
+.archiveStats i{grid-row:span 2;color:var(--accent);font:26px Georgia}
+.archiveStats b{font-size:18px;color:var(--text)}
+#archive h2{font:23px Georgia,serif}
+#archive #archiveEdit{border:none;font-size:13px;color:var(--muted)}
+#archiveDescription{text-align:left;white-space:pre-line;font:19px/1.62 Georgia,serif;margin:10px 0 25px}
+.archiveActions{justify-content:center;flex-wrap:wrap}
+.archiveActions button{height:48px}
+#archive #archiveRead{background:var(--accent);color:var(--on-accent);flex:0 1 232px}
+#archiveStatus{font-size:13px;color:var(--muted);margin-top:12px}
+@media(max-width:720px){
+.archiveLayout{display:block;padding:18px 0}
+.archiveFrame{min-height:0;padding:24px;margin-bottom:20px}
+#archiveCover{width:140px;max-height:220px}
+#archiveTitle{font-size:38px}
+#archiveDescription{font-size:17px}
+.archiveStats i{display:none}
+.archiveStats div{display:block;text-align:center}
+.archiveStats b{display:block}
+#archive header{font-size:18px}
+.archiveActions{gap:6px}
+#archive .archiveActions button{padding:6px 9px;font-size:13px}
+#archive #archiveRead{flex:1}
+}
+#archivePublication:not([hidden]){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 24px;margin:0 0 20px;padding:15px 0;border-block:1px solid var(--border);text-align:left}
+#archivePublication dt{font:13px system-ui;color:var(--muted)}
+#archivePublication dd{margin:3px 0 0;font:16px/1.4 system-ui;overflow-wrap:anywhere}
+#archivePublication div:last-child:nth-child(odd){grid-column:1/-1}
+.publicationFields{margin:14px 0;color:var(--text)}
+.publicationFields summary{cursor:pointer;color:var(--accent);font:600 14px system-ui}
+.publicationFields summary span{color:var(--muted);font-weight:400}
+.publicationFields .form-group{margin-top:12px}
+@media(max-width:440px){#archivePublication:not([hidden]){grid-template-columns:1fr}}
+
+#archiveSummary{margin:14px 0;padding:12px 16px;background:var(--surface);border:1px solid var(--border);border-radius:6px;text-align:left;font:14px/1.5 system-ui}
+#archiveSummary summary{cursor:pointer;font-weight:600;color:var(--accent)}
+#archiveSummary summary:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+#archivePosition{float:right;color:var(--text);font-weight:500;font-variant-numeric:tabular-nums}
+#archiveProgress:not([hidden]){display:block;width:100%;height:5px;accent-color:var(--accent);margin:12px 0 0}
+#archiveSummary dl{display:grid;gap:8px;margin:14px 0 0}
+.summaryDates{grid-template-columns:1fr 1fr}
+.summaryCounts{grid-template-columns:repeat(3,1fr);text-align:center;border-top:1px solid var(--border);padding-top:12px}
+#archiveSummary dt{font-size:13px;color:var(--muted)}
+#archiveSummary dd{margin:2px 0 0;color:var(--text)}
+.summaryCounts dd{font:600 17px system-ui}
+@media(max-width:440px){#archivePosition{float:none;display:block;margin-top:3px}.summaryDates{grid-template-columns:1fr}}

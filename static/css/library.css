@@ -1,0 +1,124 @@
+/* Kitaplık */
+.sidebar .nav-link {border-radius:var(--radius);padding:13px 16px;transition:background .2s}
+.sidebar .nav-link.active {box-shadow:inset 3px 0 var(--accent)}
+.sidebar .nav-link span {display:inline-grid;place-items:center;width:22px;font:21px Georgia}
+.sidebar .sidebar-note {display:flex;align-items:center;gap:10px;border:0;background:var(--surface-light);padding:14px}
+.sidebar .sidebar-note p {font:13px "Segoe UI",sans-serif;margin:0}
+.main-content .welcome-section {position:relative;isolation:isolate;overflow:hidden;padding:32px 5%;min-height:202px;margin-top:28px;border-radius:min(18px,var(--radius))}
+.welcome-section>div {max-width:70%}
+.main-content .welcome-section h1 {font-size:clamp(28px,3.3vw,48px);line-height:1.16;overflow-wrap:anywhere;margin:12px 0}
+.shelf-art {position:absolute;right:2%;bottom:0;height:100%;width:37%;color:var(--accent);z-index:-1}
+.library-section {padding-top:36px;scroll-margin-top:18px}
+#resultCount {font:500 13px "Segoe UI",sans-serif;color:var(--muted);margin-left:8px;letter-spacing:0;white-space:nowrap}
+.section-heading {flex-wrap:wrap;gap:18px}
+.shelf-tools {display:flex;align-items:center;gap:6px;max-width:100%}
+.shelf-tools .search-box {width:clamp(160px,23vw,320px);height:42px;min-width:0;margin-right:6px}
+.search-box input {min-width:0}
+.search-box:focus-within {border-color:var(--accent)}
+.shelf-tools button {display:grid;place-items:center;width:42px;height:42px;border:1px solid var(--border);background:transparent;color:var(--muted);border-radius:var(--radius);flex:none}
+.shelf-tools svg {width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7}
+.shelf-tools button[aria-pressed=true],.shelf-tools button:hover {color:var(--accent);background:var(--surface-hover);border-color:var(--accent)}
+#categories {flex-wrap:wrap;gap:7px;scroll-margin-top:22px}
+.book-grid .book-card {min-width:0}
+.book-card .book-information {min-width:0;gap:5px}
+.book-card .book-title {font:600 15px/1.35 var(--heading);overflow-wrap:anywhere}
+.book-card .book-author {font-size:12px;overflow-wrap:anywhere}
+.shelf-category {font-size:11px;color:var(--accent);overflow-wrap:anywhere}
+.book-card .book-card-actions {gap:10px;border-top:1px solid var(--border);padding-top:3px;margin-top:4px}
+.book-card .book-card-actions button {font:500 11px "Segoe UI";padding:7px 0}
+.book-card .book-card-actions button:hover {text-decoration:underline}
+#bookGrid.as-list {grid-template-columns:1fr;gap:12px}
+#bookGrid.as-list .book-card {display:flex;gap:20px;align-items:center;padding:12px 18px;background:var(--surface);border:1px solid var(--border);border-radius:min(var(--radius),14px)}
+.as-list .book-cover-link {flex:0 0 72px;width:72px}
+.as-list .book-card .book-information {padding:0;max-width:none;flex:1}
+.as-list .book-title {font-size:18px}
+.as-list .book-card-actions {border:0;margin:0;padding:0;gap:18px}
+#resetFilters,.flash-message button {background:none;color:inherit;border:0;padding:6px;text-decoration:underline}
+.flash-message {display:flex;justify-content:space-between;align-items:center;gap:14px}
+.flash-message button {font-size:22px;text-decoration:none;line-height:1}
+#fileError:not(:empty) {color:var(--danger);padding-bottom:14px}
+#removePanel,.modal-overlay .modal {border-radius:min(18px,var(--radius));border:1px solid var(--border);box-shadow:0 22px 70px #0006}
+#removePanel {background:var(--surface);color:var(--text);width:min(420px,92vw);padding:28px;margin:auto}
+#removePanel p {color:var(--muted);margin:14px 0;overflow-wrap:anywhere}
+#removePanel::backdrop,.modal-overlay {background:#08090bbd;backdrop-filter:blur(5px)}
+#confirmRemove {color:white;background:#a63838;border:0}
+.modal-overlay .upload-area {border-color:var(--accent);padding:22px;border-radius:min(var(--radius),14px)}
+.modal-overlay .form-group label {font-size:13px}
+.modal-overlay .form-group :is(input,select,textarea) {font-size:16px}
+@media(max-width:700px){
+ .shelf-tools {width:100%}.shelf-tools .search-box {flex:1}
+ .shelf-art {opacity:.22;width:65%;right:-15%}
+ .welcome-section>div {max-width:100%}
+ .main-content .welcome-section {padding:24px 18px;min-height:172px}
+ #bookGrid.as-list .book-card {padding:10px;gap:14px}
+}
+
+#uploadMeter {padding:12px 0;color:var(--accent);font-size:13px}
+#uploadMeter progress {width:100%;height:8px;accent-color:var(--accent)}
+#bookModal:has(form[aria-busy=true]) button:disabled {opacity:.6;cursor:wait}
+#profilePanel {margin:auto;width:min(460px,94vw);max-height:92dvh;border-radius:18px;padding:clamp(18px,4vw,32px);color:var(--text);background:var(--surface);border:1px solid var(--border);box-shadow:0 22px 70px #0006}
+#profilePanel::backdrop {background:#060709ba;backdrop-filter:blur(6px)}
+#profilePanel header,.identity {display:flex;gap:14px;align-items:center}
+#profilePanel header {justify-content:space-between}
+#profilePanel h2 {font:30px var(--heading)}
+#profilePanel p {font-size:13px;color:var(--muted);overflow-wrap:anywhere}
+#profilePanel .identity {padding:20px 0;margin-bottom:18px;border-bottom:1px solid var(--border);overflow-wrap:anywhere}
+.avatar {display:grid;place-items:center;background:var(--fill);color:var(--on-accent);height:27px;width:27px;flex:none;border-radius:50%;font:600 15px var(--heading)}
+.identity .avatar {height:52px;width:52px;font-size:26px}
+#profilePanel .form-group :is(input,textarea) {font-size:16px}
+#profilePanel .form-group label {font-size:14px}
+@media(max-width:500px){.topbar-actions #openProfile{padding:4px;border:none;background:transparent}.topbar-actions{gap:4px}.topbar-actions #accountLogout{padding-inline:6px}}
+
+.avatar img {width:100%;height:100%;border-radius:50%;object-fit:cover}
+#profilePanel .identity {border:0;margin:0;padding-bottom:14px}
+.photo-editor {border-bottom:1px solid var(--border);padding-bottom:18px;margin-bottom:18px}
+.photo-tools {display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.photo-tools button {padding:9px 12px;font:600 13px "Segoe UI",sans-serif;border-radius:var(--radius);color:var(--text);border:1px solid var(--border);background:var(--surface-light)}
+.photo-tools button:hover {border-color:var(--accent)}
+#choosePhoto {color:var(--accent)}
+#removePhoto {color:var(--danger)}
+#cropArea {background:var(--bg);padding:18px;margin:12px 0;text-align:center;border-radius:14px;font-size:13px}
+#photoCanvas {display:block;margin:0 auto 14px;width:min(100%,196px);aspect-ratio:1;border-radius:50%;box-shadow:0 0 0 2px var(--accent);touch-action:none;cursor:grab}
+#photoCanvas:active {cursor:grabbing}
+#photoCanvas:focus-visible {outline:2px solid var(--text);outline-offset:5px}
+#photoZoom {display:block;width:100%;margin-top:10px;accent-color:var(--accent)}
+
+/* Kişisel okuma geçmişi */
+.sidebar {overflow-y:auto}
+#recentShelf {margin-top:24px;scroll-margin-top:16px}
+.history-empty {color:var(--muted);font-size:13px}
+#historyList summary {cursor:pointer;padding:16px 0;color:var(--accent);font-weight:600}
+.history-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(270px,100%),1fr));gap:12px}
+.recent-entry {display:flex;align-items:center;text-align:left;gap:16px;padding:16px;width:100%;min-width:0;border:1px solid var(--border);border-radius:min(16px,var(--radius));color:var(--text);background:var(--surface);transition:border-color .2s}
+.recent-entry:hover,.recent-entry:focus-visible {border-color:var(--accent)}
+.recent-entry img {width:64px;aspect-ratio:2/3;object-fit:cover;border-radius:4px;box-shadow:0 6px 12px #0004}
+.recent-meta {display:grid;gap:4px;min-width:0;flex:1;color:var(--muted);font-size:12px;overflow-wrap:anywhere}
+.recent-meta strong {font:600 17px var(--heading);color:var(--text)}
+.recent-meta progress {height:6px;max-width:320px;width:100%;accent-color:var(--accent);margin:4px 0}
+.resume {padding:22px;gap:22px;background:linear-gradient(115deg,var(--surface),var(--surface-hover))}
+.resume img {width:93px}
+.resume strong {font-size:24px}
+.resume .eyebrow {color:var(--accent);margin:0 0 6px}
+.resume-btn {padding:12px 19px;background:var(--fill);color:var(--on-accent);border-radius:var(--radius);font-weight:600}
+@media(max-width:850px){.resume{flex-wrap:wrap;padding:16px;gap:14px}.resume-btn{width:100%;text-align:center}.resume strong{font-size:19px}.resume img{width:76px}}
+
+
+#favoriteCount{margin-left:auto;padding:2px 8px;border-radius:20px;background:var(--surface-light);color:var(--accent);font:600 12px system-ui}
+#favorites{scroll-margin-top:90px}
+#emptyFavorites a{display:inline-block;margin-top:16px;color:var(--accent);text-decoration:underline;text-underline-offset:4px}
+
+.readingState {display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:14px 0;color:var(--text);font:500 14px system-ui}
+.readingState select {padding:8px 12px;border:1px solid var(--border);border-radius:6px;color:var(--text);background:var(--surface);font:inherit;cursor:pointer}
+.readingState select:focus-visible {outline:2px solid var(--accent);outline-offset:2px}
+
+.shelfOptions {display:flex;align-items:center;justify-content:space-between;gap:10px 24px;flex-wrap:wrap;margin:14px 0}
+.shelfOptions .readingState {margin:0;gap:8px;max-width:100%}
+.shelfOptions select {max-width:100%;min-width:0}
+.cardPosition:not([hidden]) {display:flex;align-items:center;gap:7px;max-width:145px;margin-top:8px;color:var(--muted);font:500 11px/1.2 system-ui;font-variant-numeric:tabular-nums}
+.positionTrack {flex:1;height:3px;background:var(--border);border-radius:3px;overflow:hidden}
+.positionTrack span {display:block;height:100%;background:var(--accent);border-radius:inherit}
+.as-list .cardPosition {gap:4px;font-size:10px}
+@media(max-width:600px){
+ .shelfOptions .readingState {width:100%;justify-content:space-between}
+ .shelfOptions select {width:62%;padding-inline:6px}
+}

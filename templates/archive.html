@@ -1,0 +1,53 @@
+<dialog id="archive" aria-labelledby="archiveTitle">
+  <header><button id="archiveBack" autofocus>← Kitaplığa dön</button><span>Bibliotheca</span></header>
+  <div class="archiveLayout">
+    <div class="archiveFrame"><img alt="" id="archiveCover"><strong hidden id="archiveFallback"></strong></div>
+    <section>
+      <small id="archiveGenre"></small>
+      <h1 id="archiveTitle"></h1><p id="archiveAuthor"></p>
+      <div id="archiveMeta"></div>
+      <div class="archiveStats">
+        <div><i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21 3 12C-2 5 7 0 12 6C17 0 26 5 21 12Z"/></svg></i><b id="archiveLikes"></b>Beğeni</div>
+        <div><i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 6Q7 3 2 5V19Q7 17 12 20Q17 17 22 19V5Q17 3 12 6V20"/></svg></i><b id="archiveReaders"></b>Okur</div>
+        <div><i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 12Q12 -3 22 12Q12 27 2 12ZM15 12A3 3 0 1 1 9 12A3 3 0 1 1 15 12"/></svg></i><b id="archiveViews"></b>Görüntülenme</div>
+      </div>
+      <div class="archiveHeading"><h2>Kitap hakkında</h2>{% if admin %}<button id="archiveEdit">Düzenle</button>{% endif %}</div>
+      <p id="archiveDescription"></p>
+      <dl id="archivePublication" hidden>
+        {% for key, config in book_fields.items() %}
+        <div hidden><dt>{{ config[0] }}</dt><dd data-field="{{ key }}"></dd></div>
+        {% endfor %}
+      </dl>
+      {% if profile %}
+      <details id="archiveSummary" hidden>
+        <summary>Okuma özetim <span id="archivePosition"></span></summary>
+        <progress id="archiveProgress" aria-label="Kayıtlı sayfa konumu" hidden></progress>
+        <dl class="summaryDates">
+          <div><dt>İlk okuma</dt><dd id="archiveFirst"></dd></div>
+          <div><dt>Son okuma</dt><dd id="archiveLast"></dd></div>
+        </dl>
+        <dl class="summaryCounts">
+          <div><dt>Yer imi</dt><dd id="archiveBookmarks"></dd></div>
+          <div><dt>Not</dt><dd id="archiveNotes"></dd></div>
+          <div><dt>Vurgu</dt><dd id="archiveHighlights"></dd></div>
+        </dl>
+      </details>
+      <label class="readingState">Okuma durumum
+          <select id="archiveState" disabled>
+                <option value="">Durum yok</option>
+                {% for key, label in reading_states.items() %}
+                    <option value="{{ key }}">{{ label }}</option>
+                {% endfor %}
+          </select>
+      </label>
+      {% endif %}
+      <div class="archiveActions">
+        {% if profile %}<button id="archiveCollections">Koleksiyonlarım</button>{% endif %}
+        <button id="archiveRead">Okumaya başla</button>
+        <button id="archiveLike" aria-pressed="false">♡ Beğen</button>
+        <button id="archiveSave" aria-pressed="false" aria-label="Favorilere ekle"><svg width="20" height="22" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.6"><path d="M5 3h14v18l-7-5-7 5z"/></svg></button>
+      </div>
+      <p role="status" id="archiveStatus"></p>
+    </section>
+  </div>
+</dialog>

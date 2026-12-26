@@ -1,0 +1,997 @@
+
+/* =========================================
+   BIBLIOTHECA - ANA TASARIM
+========================================= */
+
+:root {
+    --bg: #11120f;
+    --surface: #191a16;
+    --surface-light: #22231d;
+    --surface-hover: #292a22;
+    --text: #e9e6d9;
+    --muted: #929184;
+    --accent: #c5a66b;
+    --accent-light: #dfc28a;
+    --border: #34352c;
+    --danger: #b77b70;
+    --sidebar-width: 255px;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: Inter, "Segoe UI", Arial, sans-serif;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+/* =========================================
+   GENEL YERLEŞİM
+========================================= */
+
+.app-layout {
+    min-height: 100vh;
+}
+
+.main-content {
+    margin-left: var(--sidebar-width);
+    min-height: 100vh;
+    padding: 0 55px;
+    max-width: 1700px;
+}
+
+/* =========================================
+   SOL MENÜ
+========================================= */
+
+.sidebar {
+    position: fixed;
+    z-index: 20;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: var(--sidebar-width);
+    padding: 35px 25px;
+    display: flex;
+    flex-direction: column;
+    background: #171813;
+    border-right: 1px solid var(--border);
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 65px;
+    color: var(--text);
+    font-family: Georgia, serif;
+    font-size: 21px;
+    font-weight: 600;
+    letter-spacing: -0.5px;
+}
+
+.brand-icon {
+    width: 36px;
+    height: 36px;
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--accent);
+    color: var(--accent);
+    font-family: Georgia, serif;
+    font-size: 22px;
+}
+
+.sidebar-label,
+.eyebrow {
+    color: var(--muted);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.sidebar-label {
+    margin-bottom: 17px;
+}
+
+.navigation {
+    display: grid;
+    gap: 8px;
+}
+
+.nav-link {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 12px 14px;
+    border-radius: 6px;
+    color: var(--muted);
+    font-size: 13px;
+    transition: 0.2s;
+}
+
+.nav-link span {
+    color: var(--accent);
+    font-size: 18px;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    color: var(--text);
+    background: #27271f;
+}
+
+.sidebar-bottom {
+    margin-top: auto;
+}
+
+.sidebar-note {
+    padding: 18px 15px;
+    border: 1px solid var(--border);
+    background: #1d1e18;
+    border-radius: 7px;
+}
+
+.note-icon {
+    color: var(--accent);
+    font-size: 19px;
+}
+
+.sidebar-note p {
+    margin-top: 9px;
+    color: #b5b2a5;
+    font-family: Georgia, serif;
+    font-size: 13px;
+    font-style: italic;
+}
+
+.version {
+    display: block;
+    margin-top: 25px;
+    color: #66675d;
+    font-size: 9px;
+    letter-spacing: 1.5px;
+}
+
+/* =========================================
+   ÜST ÇUBUK
+========================================= */
+
+.topbar {
+    min-height: 85px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--border);
+}
+
+.breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.breadcrumb strong {
+    color: var(--text);
+    font-weight: 500;
+}
+
+.breadcrumb-separator {
+    color: #55564d;
+}
+
+.topbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.add-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 11px 17px;
+    border: 1px solid var(--accent);
+    border-radius: 5px;
+    background: var(--accent);
+    color: #171710;
+    font-size: 12px;
+    font-weight: 700;
+    transition: 0.2s;
+}
+
+.add-button:hover {
+    background: var(--accent-light);
+    border-color: var(--accent-light);
+    transform: translateY(-1px);
+}
+
+.add-button span {
+    font-size: 17px;
+}
+
+.menu-button {
+    display: none;
+    border: 0;
+    background: transparent;
+    color: var(--text);
+    font-size: 22px;
+}
+
+/* =========================================
+   KARŞILAMA ALANI
+========================================= */
+
+.welcome-section {
+    position: relative;
+    min-height: 285px;
+    margin-top: 35px;
+    padding: 48px 45px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    overflow: hidden;
+    border: 1px solid #38372a;
+    border-radius: 9px;
+    background:
+        radial-gradient(ellipse at 85% 45%, #45402a 0%, transparent 45%),
+        linear-gradient(110deg, #25251e, #191a15);
+}
+
+.welcome-section h1 {
+    position: relative;
+    z-index: 1;
+    margin-top: 19px;
+    color: #eeeadd;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(29px, 3.2vw, 43px);
+    font-weight: 400;
+    line-height: 1.2;
+    letter-spacing: -1px;
+}
+
+.welcome-section h1 span {
+    color: var(--accent);
+}
+
+.welcome-description {
+    margin-top: 17px;
+    color: #aaa99d;
+    font-size: 13px;
+}
+
+.welcome-decoration {
+    position: relative;
+    width: 190px;
+    height: 190px;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    color: #d2bd8d;
+    font-family: Georgia, serif;
+    font-size: 12px;
+    line-height: 2;
+    letter-spacing: 5px;
+    text-align: center;
+}
+
+.decoration-circle {
+    position: absolute;
+    width: 175px;
+    height: 175px;
+    border: 1px solid #82714c;
+    border-radius: 50%;
+    opacity: 0.55;
+}
+
+.decoration-circle::before,
+.decoration-circle::after {
+    content: "";
+    position: absolute;
+    border: 1px solid #82714c;
+    border-radius: 50%;
+}
+
+.decoration-circle::before {
+    inset: 13px;
+}
+
+.decoration-circle::after {
+    inset: 28px;
+}
+
+/* =========================================
+   KİTAPLIK ALANI
+========================================= */
+
+.library-section {
+    padding-top: 65px;
+}
+
+.section-heading {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.section-heading h2 {
+    margin-top: 8px;
+    color: var(--text);
+    font-family: Georgia, serif;
+    font-size: 29px;
+    font-weight: 400;
+}
+
+.search-box {
+    width: 260px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0 13px;
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    background: var(--surface);
+}
+
+.search-box span {
+    color: var(--accent);
+    font-size: 22px;
+}
+
+.search-box input {
+    width: 100%;
+    border: 0;
+    outline: none;
+    background: transparent;
+    color: var(--text);
+    font-size: 11px;
+}
+
+.search-box input::placeholder {
+    color: #77786e;
+}
+
+.category-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin-top: 30px;
+    padding-bottom: 19px;
+    border-bottom: 1px solid var(--border);
+}
+
+.category-button {
+    padding: 8px 16px;
+    border: 1px solid var(--border);
+    border-radius: 30px;
+    background: transparent;
+    color: var(--muted);
+    font-size: 11px;
+    transition: 0.2s;
+}
+
+.category-button:hover,
+.category-button.active {
+    border-color: var(--accent);
+    background: #302b20;
+    color: var(--accent-light);
+}
+
+/* =========================================
+   KİTAP KARTLARI
+========================================= */
+
+.book-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(125px, 145px));
+    justify-content: start;
+    gap: 26px 22px;
+    padding: 30px 0 50px;
+}
+
+.book-card {
+    min-width: 0;
+    animation: appear 0.35s ease both;
+}
+
+.book-cover-link {
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    text-align: left;
+}
+
+.book-cover {
+    position: relative;
+    width: 100%;
+    max-width: 145px;
+    aspect-ratio: 2 / 3;
+    overflow: hidden;
+    border: 1px solid #3b3b32;
+    border-radius: 5px;
+    background: #1b1c17;
+    box-shadow: 0 8px 20px #0006;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.book-cover-link:hover .book-cover {
+    transform: translateY(-5px);
+    box-shadow: 0 13px 25px #0009;
+}
+
+.book-cover-image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    background: #171813;
+}
+
+.book-cover-fallback {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 18px 14px;
+    color: #e8e1d0;
+    background: linear-gradient(145deg, #39372c, #1d211d 75%);
+    text-align: center;
+}
+
+.book-cover-fallback[hidden] {
+    display: none;
+}
+
+.cover-fallback-category {
+    color: #c5a66b;
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+.book-cover-fallback strong {
+    align-self: center;
+    font-family: Georgia, serif;
+    font-size: clamp(13px, 1.2vw, 18px);
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+}
+
+.book-cover-fallback > span:last-child {
+    color: #c0b7a1;
+    font-size: 10px;
+}
+
+.book-information {
+    display: grid;
+    gap: 4px;
+    padding: 12px 2px 0;
+}
+
+.book-title {
+    display: -webkit-box;
+    width: 100%;
+    overflow: hidden;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: #e2dfd3;
+    font-family: Georgia, serif;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.4;
+    text-align: left;
+    text-overflow: ellipsis;
+    white-space: normal;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+}
+
+.book-title:hover {
+    color: var(--accent);
+}
+
+.book-author {
+    overflow: hidden;
+    color: var(--muted);
+    font-size: 11px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.delete-book {
+    width: fit-content;
+    margin-top: 5px;
+    padding: 5px 0;
+    border: 0;
+    background: transparent;
+    color: #a77c70;
+    font-size: 10px;
+}
+
+.delete-book:hover {
+    color: #e39b8b;
+}
+
+/* =========================================
+   BOŞ KİTAPLIK VE ARAMA SONUCU
+========================================= */
+
+.empty-state {
+    grid-column: 1 / -1;
+    padding: 65px 20px;
+    text-align: center;
+}
+
+.empty-icon {
+    color: var(--accent);
+    font-size: 45px;
+}
+
+.empty-state h3 {
+    margin-top: 15px;
+    font-family: Georgia, serif;
+    font-size: 23px;
+    font-weight: 400;
+}
+
+.empty-state p {
+    margin: 10px 0 20px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.no-results {
+    grid-column: 1 / -1;
+    padding: 45px 15px;
+    color: var(--muted);
+    text-align: center;
+    font-size: 13px;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+/* =========================================
+   BİLDİRİMLER
+========================================= */
+
+.flash-messages {
+    display: grid;
+    gap: 8px;
+    margin: 18px 0;
+}
+
+.flash-message {
+    padding: 12px 15px;
+    border-radius: 7px;
+    font-size: 12px;
+}
+
+.flash-message.success {
+    color: #b7d8b3;
+    background: #203024;
+    border: 1px solid #38513b;
+}
+
+.flash-message.error {
+    color: #e5b0a7;
+    background: #35221f;
+    border: 1px solid #634039;
+}
+
+/* =========================================
+   ALT BİLGİ
+========================================= */
+
+.footer {
+    min-height: 75px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    border-top: 1px solid var(--border);
+    color: #77786e;
+    font-size: 10px;
+}
+
+.footer span:first-child {
+    color: var(--accent);
+    font-family: Georgia, serif;
+    font-size: 14px;
+}
+
+/* =========================================
+   MODAL - KİTAP EKLEME
+========================================= */
+
+.modal-overlay {
+    position: fixed;
+    z-index: 100;
+    inset: 0;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow-y: auto;
+    background: #000b;
+    backdrop-filter: blur(5px);
+}
+
+.modal-overlay[hidden] {
+    display: none !important;
+}
+
+.modal {
+    width: 100%;
+    max-width: 510px;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 30px;
+    border: 1px solid #454333;
+    border-radius: 9px;
+    background: #1a1b16;
+    box-shadow: 0 20px 70px #0009;
+    animation: modalAppear 0.2s ease;
+}
+
+.upload-modal {
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+.modal-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 25px;
+}
+
+.modal-header h2 {
+    margin-top: 8px;
+    font-family: Georgia, serif;
+    font-size: 25px;
+    font-weight: 400;
+}
+
+.close-button {
+    width: 34px;
+    height: 34px;
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    background: transparent;
+    color: var(--muted);
+    font-size: 22px;
+}
+
+.close-button:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+/* Dosya seçme alanı */
+
+.upload-area {
+    min-height: 145px;
+    margin: 20px 0;
+    border: 1px dashed #716044;
+    border-radius: 9px;
+    background: #24231c;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    cursor: pointer;
+    text-align: center;
+    transition: 0.2s;
+}
+
+.upload-area:hover {
+    border-color: var(--accent);
+    background: #2b291f;
+}
+
+.upload-icon {
+    font-size: 30px;
+    color: var(--accent);
+}
+
+.upload-area strong {
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.upload-area span:not(.upload-icon) {
+    max-width: 90%;
+    overflow-wrap: anywhere;
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.upload-area small {
+    color: #77786e;
+    font-size: 10px;
+}
+
+/* Form alanları */
+
+.form-group {
+    display: grid;
+    gap: 8px;
+    margin-bottom: 17px;
+}
+
+.form-group label {
+    color: #d8d6ca;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.form-group label span {
+    color: var(--muted);
+    font-weight: 400;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 12px;
+    color: var(--text);
+    background: #25261f;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    outline: none;
+    font-size: 12px;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: var(--accent);
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+    color: #77786e;
+}
+
+.form-group select {
+    color-scheme: dark;
+}
+
+.form-group textarea {
+    resize: vertical;
+    line-height: 1.6;
+}
+
+.form-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 25px;
+}
+
+.form-actions button {
+    flex: 1;
+    padding: 12px;
+    border-radius: 7px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.cancel-button {
+    color: var(--muted);
+    background: transparent;
+    border: 1px solid var(--border);
+}
+
+.cancel-button:hover {
+    color: var(--text);
+    border-color: #77786e;
+}
+
+.modal-done-button {
+    border: 1px solid var(--accent);
+    background: var(--accent);
+    color: #171710;
+}
+
+.modal-done-button:hover {
+    background: var(--accent-light);
+}
+
+/* =========================================
+   ANİMASYONLAR
+========================================= */
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes modalAppear {
+    from {
+        opacity: 0;
+        transform: translateY(10px) scale(0.98);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 1000px) {
+    :root {
+        --sidebar-width: 215px;
+    }
+
+    .main-content {
+        padding: 0 30px;
+    }
+
+    .welcome-section {
+        padding: 35px 30px;
+    }
+
+    .welcome-decoration {
+        width: 145px;
+        height: 145px;
+    }
+
+    .decoration-circle {
+        width: 140px;
+        height: 140px;
+    }
+}
+
+/* =========================================
+  MOBİL
+========================================= */
+
+@media (max-width: 700px) {
+    :root {
+        --sidebar-width: 250px;
+    }
+
+    .sidebar {
+        transform: translateX(-100%);
+        transition: transform 0.25s ease;
+        box-shadow: 10px 0 30px #0005;
+    }
+
+    .sidebar.active {
+        transform: translateX(0);
+    }
+
+    .main-content {
+        margin-left: 0;
+        padding: 0 20px;
+    }
+
+    .topbar {
+        min-height: 70px;
+        gap: 12px;
+    }
+
+    .menu-button {
+        display: block;
+    }
+
+    .breadcrumb {
+        margin-right: auto;
+        font-size: 11px;
+    }
+
+    .add-button {
+        padding: 10px 12px;
+        font-size: 11px;
+    }
+
+    .welcome-section {
+        min-height: 240px;
+        margin-top: 22px;
+        padding: 30px 23px;
+    }
+
+    .welcome-section h1 {
+        font-size: 30px;
+    }
+
+    .welcome-decoration {
+        position: absolute;
+        right: -45px;
+        opacity: 0.3;
+    }
+
+    .library-section {
+        padding-top: 45px;
+    }
+
+    .section-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .search-box {
+        width: 100%;
+    }
+
+    .book-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 25px 15px;
+    }
+
+
+    .footer {
+        font-size: 9px;
+    }
+}
+
+@media (max-width: 380px) {
+    .main-content {
+        padding: 0 14px;
+    }
+
+    .welcome-section h1 {
+        font-size: 26px;
+    }
+
+
+    .modal {
+        padding: 22px 17px;
+    }
+}
+
+
+/* Kitap kartı işlemleri ve daha kompakt kapaklar */
+.book-card-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:5px}
+.book-card-actions form{margin:0}
+.edit-book{width:fit-content;padding:5px 0;border:0;background:transparent;color:var(--accent);font-size:10px}
+.edit-book:hover{color:var(--accent-light)}
+.book-card .book-information{max-width:145px}
+.book-cover-image{object-fit:cover;object-position:center center;background:#171813}

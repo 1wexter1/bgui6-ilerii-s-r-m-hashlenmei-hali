@@ -1,0 +1,53 @@
+/* Küçük ekranlarda kitaplık ve hesap işlemleri */
+@media(max-width:720px){
+  .welcome-section h1,.resume strong,.book-information,#profilePanel .identity,
+  .settings .user,.settings button,.statsPeriods>div{overflow-wrap:anywhere;min-width:0}
+  .topbar-actions button,.shelf-tools button,.shelfAction,
+  .readingState select,#archive button,#profilePanel button,
+  #accountModal button,#statsForm button{min-height:44px}
+  .shelf-tools button,#statsClose,#closeProfile{min-width:44px}
+  .shelf-tools .search-box{height:44px;margin-right:0}
+  .search-box input,.readingState select,#statsForm input,#profilePanel :is(input,textarea),
+  #accountModal input,#collectionName{font-size:max(16px,1rem)}
+  .book-card-actions{gap:4px 12px}
+  .book-card-actions button{min-height:38px;font-size:12px}
+  #bookGrid.as-list .book-card .book-information{min-width:0}
+  #archive header{position:sticky;top:0;z-index:2;padding:8px 4%;padding-top:max(8px,env(safe-area-inset-top))}
+  #archive .archiveLayout{padding-bottom:max(24px,env(safe-area-inset-bottom))}
+  #archiveTitle{font-size:clamp(29px,8.5vw,38px)}
+  #archive .readingState{justify-content:space-between}
+  #archive .readingState select{max-width:100%}
+  #archive .archiveActions button{height:auto;min-height:48px}
+  #profilePanel,#readingStats,#collectionDialog,#accountModal{max-height:92dvh;overscroll-behavior:contain}
+  #profilePanel .identity>div,#readingStats header>div{min-width:0}
+  #readingStats header{flex-wrap:nowrap}
+  #readingStats h2{font-size:1.55em}
+  #statsForm label{min-width:0}
+  .settings header,.settings .user{flex-wrap:wrap}
+  .settings .user{align-items:flex-start}
+  .settings .user b{max-width:100%}
+  .settings nav a,.settings summary{display:flex;align-items:center;min-height:44px}
+  .settings summary{display:list-item;padding-block:12px}
+  .settings form,.settings label{grid-template-columns:minmax(0,1fr)}
+  .settings button{max-width:100%;white-space:normal}
+  .settings .counts{gap:6px}
+  .settings .counts div{min-width:0;padding:12px 4px;text-align:center;overflow-wrap:anywhere}
+  .settings .device time{white-space:normal}
+}
+@media(max-width:480px){
+  #archive .archiveActions{gap:8px}
+  #archive #archiveRead{flex-basis:100%}
+  #archive .archiveFrame{padding:18px}
+  #archiveCover{max-height: min(205px,32dvh)}
+  .settings button{width:100%}
+  .settings nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr))}
+  .settings nav a{justify-content:center;text-align:center}
+  #readingStats .statsPeriods{grid-template-columns:minmax(0,1fr);gap:5px}
+  #readingStats .statsPeriods>div{display:grid;grid-template-columns:1fr 1.25fr 1fr;align-items:center;gap:4px;padding:8px;text-align:left}
+  #readingStats .statsPeriods strong{margin:0;text-align:center}
+  #readingStats .statsPeriods small{text-align:right}
+  #statsForm{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-height:460px){
+  #archive header{position:static}
+}

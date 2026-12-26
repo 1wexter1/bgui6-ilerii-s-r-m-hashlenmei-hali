@@ -1,0 +1,71 @@
+/* Üyelik penceresi */
+body:has(#accountModal[open]) { overflow:hidden }
+#accountModal {
+  --gold:#d5b680;
+  width:min(820px,94vw); max-width:none; max-height:92dvh;
+  margin:auto; padding:0; color-scheme:dark; color:#e4e0d5;
+  background:#1c201b; border:1px solid #474b3c; border-radius:20px;
+  box-shadow:0 32px 100px #0009; font:15px/1.5 "Segoe UI",sans-serif;
+}
+#accountModal::backdrop { background:#080b09c9; backdrop-filter:blur(7px) }
+#accountModal .membership { display:grid; grid-template-columns:36% minmax(0,1fr); min-height:490px }
+#accountModal .exlibris {
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  gap:20px; color:var(--gold); font:32px Georgia,serif;
+  background:radial-gradient(ellipse at 50% 40%,#304235,#132018 79%);
+  outline:1px solid #c4a57255; outline-offset:-14px;
+}
+.exlibris svg { width:46% }
+#accountModal section { align-self:center; padding:42px clamp(22px,4vw,54px); min-width:0 }
+.member-head { display:flex; justify-content:space-between; gap:8px; align-items:flex-start }
+#accountStage { font-size:11px; font-weight:600; color:var(--gold); text-transform:uppercase; letter-spacing:.21em }
+#accountHeading { font:normal clamp(27px,4vw,36px)/1.13 Georgia,serif; margin:12px 0 0; color:inherit }
+#accountModal p { margin:10px 0 0; color:#b0b6aa; overflow-wrap:anywhere }
+#accountModal #accountMessage:not(:empty) { border-left:2px solid var(--gold); padding:7px 12px; color:#ebd5b0; background:#ffffff06 }
+#accountModal [hidden], #accountMessage:empty { display:none!important }
+#accountModal .form-group { margin:20px 0 0; display:grid; gap:7px }
+#accountModal label { margin:0; color:#dedcd1; font:500 14px "Segoe UI",sans-serif }
+#accountModal input {
+  width:100%; min-width:0; height:48px; background:#121611; border:1px solid #444d40;
+  border-radius:8px; color:#e4e0d5; padding:0 14px; font-size:16px;
+}
+#accountModal #accountCode { font:26px monospace; letter-spacing:.38em; text-align:center; padding-left:calc(14px + .38em); height:58px }
+#accountModal .form-actions { margin:26px 0 0; padding:0; border:0; display:grid; gap:6px }
+#accountModal button, #accountOpen {
+  cursor:pointer; font:600 14px "Segoe UI",sans-serif;
+  color:var(--gold,#d5b680); border:0; border-radius:8px; padding:10px;
+  background:transparent; min-height:42px; transition:background .18s;
+}
+#accountModal .cancel-button { width:100% }
+#accountModal button:hover { background:#ffffff0b }
+#accountModal #changeEmail { padding:0 2px; min-height:36px }
+#accountModal #accountClose { flex:none; width:42px; font:24px/1 sans-serif; background:#ffffff08 }
+#accountModal button[type=submit], #accountOpen { grid-row:1; background:#c4a572; color:#141911; min-height:46px; padding-inline:18px }
+#accountModal button[type=submit]:hover, #accountOpen:hover { background:#dbbd87 }
+#accountModal button:disabled { opacity:.62; cursor:default }
+#accountModal :is(input:focus,button:focus-visible) { outline:2px solid var(--gold); outline-offset:2px; box-shadow:none }
+@media(max-width:680px) {
+  #accountModal .membership { display:block; min-height:0 }
+  #accountModal .exlibris { flex-direction:row; padding:16px; font-size:24px; gap:12px; outline-offset:-6px }
+  .exlibris svg { width:34px }
+  #accountModal section { padding:24px 20px }
+}
+@media(prefers-reduced-motion:no-preference) {
+  #accountModal[open], #accountModal form:not([hidden]) { animation:memberEnter .22s ease-out }
+}
+@keyframes memberEnter { from { opacity:0; transform:translateY(6px) } }
+#accountModal .forgot-password {display:block;width:fit-content;margin:12px 0 0 auto;color:var(--accent);font-weight:500;font-size:14px}
+#accountModal .forgot-password:hover,.recovery #nextLink:hover {text-decoration:underline}
+.recovery main {max-width:490px;margin:clamp(28px,9vh,110px) auto}
+.recovery main section {padding:clamp(20px,4vw,36px)}
+.recovery main form[hidden] {display:none}
+.recovery main h1 {margin:14px 0 18px;font-size:clamp(26px,4vw,36px)}
+.recovery main button {width:100%;margin-top:8px}
+.recovery #feedback:not(:empty) {margin:18px 0;padding-left:14px;border-left:2px solid var(--accent);color:var(--text)}
+.recovery #nextLink {font-weight:600;color:var(--accent)}
+
+#accountModal .account-field{position:relative;min-width:0}
+#accountModal .account-field input{padding-right:76px;width:100%;box-sizing:border-box}
+#accountModal .account-field button{position:absolute;right:5px;top:50%;transform:translateY(-50%);padding:4px 9px;width:auto;min-width:36px;min-height:34px;background:var(--surface-hover);color:var(--accent);border:1px solid var(--border);border-radius:8px;font-size:13px}
+#accountModal .account-field button:hover{border-color:var(--accent)}
+#accountModal .login-info{display:block;color:var(--muted);font:13px/1.5 "Segoe UI",sans-serif}

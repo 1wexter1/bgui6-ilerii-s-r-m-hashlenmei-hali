@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="tr" data-theme-user="{{ profile.id if profile else 'guest' }}">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#111511">
+    <title>Şifre sıfırlama · Bibliotheca</title>
+    <link rel="stylesheet" href="/static/css/style.css?v=6">
+    <link rel="stylesheet" href="/static/css/themes.css?v=1">
+    <link rel="stylesheet" href="/static/css/settings.css?v=1">
+    <link rel="stylesheet" href="/static/css/account.css?v=2">
+    <script src="/static/js/themes.js?v=2"></script>
+    <script src="/static/js/recovery.js?v=1" defer></script>
+</head>
+<body>
+<div class="settings recovery">
+    <header><a href="/" class="logo"><span>B</span> Bibliotheca</a><a href="/#giris">← Girişe dön</a></header>
+    <main>
+        <section>
+            <small>HESAP KURTARMA</small>
+            {% set request_link = step == 'unuttum' %}
+            <h1 id="heading">{{ 'Şifremi unuttum' if request_link else 'Yeni şifre belirle' }}</h1>
+            <noscript>Devam etmek için JavaScript’i etkinleştir.</noscript>
+            <form method="post" id="recoveryForm" data-step="{{ step }}" data-csrf="{{ csrf }}" hidden>
+            {% if request_link %}
+                <p>Hesabına bağlı e-posta adresini gir. Sıfırlama bağlantısı 15 dakika geçerli.</p>
+                <label>E-posta adresi<input name="email" type="email" autocomplete="email" required maxlength="254"></label>
+                {% if local %}<p>Yerel kullanım için e-postadaki bağlantıyı Bibliotheca sunucusunun çalıştığı bilgisayarda aç.</p>{% endif %}
+                <button>Bağlantı gönder</button>
+            {% else %}
+                <p>Yeni şifreni kaydettiğinde bu hesaba ait tüm oturumlar kapanacak.</p>
+                <label>Yeni şifre · 8–128 karakter<input type="password" name="password" autocomplete="new-password" required minlength="8" maxlength="128"></label>
+                <label>Yeni şifreni tekrarla<input type="password" name="repeat" autocomplete="new-password" required minlength="8" maxlength="128"></label>
+                <button>Yeni şifreyi kaydet</button>
+            {% endif %}
+            </form>
+            <p id="feedback" aria-live="polite"></p>
+            <a id="nextLink" href="/sifre/unuttum" hidden>Yeni bağlantı iste →</a>
+        </section>
+    </main>
+</div>
+</body>
+</html>

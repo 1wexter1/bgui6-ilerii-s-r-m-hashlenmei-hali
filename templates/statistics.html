@@ -1,0 +1,27 @@
+<dialog id="readingStats" aria-labelledby="statsTitle">
+  <header><div><div class="eyebrow">BIBLIOTHECA</div><h2 id="statsTitle">Okuma istatistiklerim</h2></div>
+    <button class="shelfAction" id="statsClose" aria-label="Kapat">×</button></header>
+  <p role="status" id="statsMessage"></p>
+  <div id="statsBody" hidden>
+    <div class="statsPeriods">
+      {% for id, name in [('today','Bugün'),('week','Bu hafta'),('month','Bu ay')] %}
+      <div><span>{{ name }}</span><strong id="{{ id }}Time"></strong><small id="{{ id }}Pages"></small></div>
+      {% endfor %}
+    </div>
+    <section><h3>Son 7 gün <small>Okuma süresi</small></h3><div id="statsChart"></div></section>
+    <section><h3>Günlük hedeflerim</h3>
+      <div id="statsMeters"></div>
+      <form id="statsForm">
+        <label>Dakika<input id="goalMinutes" type="number" min="0" max="1440" step="1" required></label>
+        <label>Sayfa<input id="goalPages" type="number" min="0" max="8640" step="1" required></label>
+        <button class="shelfAction">Kaydet</button>
+      </form>
+      <small>Bir hedefi kapatmak için 0 gir.</small>
+    </section>
+    <details><summary>Nasıl hesaplanıyor?</summary>
+      <p>Süre, PDF açık ve pencere odaktayken tahmini olarak ölçülür. Arama, yan panel ve düzenleyici açıkken veya 5 dakika işlem yapılmadığında durur.</p>
+      <p>Aynı sayfa 10 saniye boyunca görüntülendiğinde günde bir kez sayılır. Haftalık ve aylık değerler günlük toplamları gösterir. Hafta pazartesi başlar. Tarihler sunucunun yerel saatine göredir.</p>
+      <p>Önceki okuma konumları hesaba katılmaz. Bağlantı kesilirse süre ve sayfa kayıtları bu tarayıcıda bekler. Aynı hesap ve site adresiyle bağlantı geri geldiğinde eşitlenir.</p>
+    </details>
+  </div>
+</dialog>

@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="tr" data-theme-user="{{ profile.id }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#111511">
+<title>{{ 'Yönetici paneli' if management else 'Hesap ayarları' }} · Bibliotheca</title>
+<link rel="stylesheet" href="/static/css/style.css?v=6">
+<link rel="stylesheet" href="/static/css/themes.css?v=1">
+<link rel="stylesheet" href="/static/css/settings.css?v=4">
+<script src="/static/js/themes.js?v=2"></script>
+<link rel="stylesheet" href="/static/css/mobile.css?v=1">
+</head>
+<body>
+{% macro csrf() %}<input type="hidden" name="csrf" value="{{ session.profile_csrf }}">{% endmacro %}
+{% macro password() %}
+{{ csrf() }}
+<label>Mevcut şifren<input name="current" type="password" required maxlength="128" autocomplete="current-password"></label>
+{% endmacro %}
+{% macro moderation(m, operation, title, detail, button, device=none) %}
+<details><summary>{{ title }}</summary>
+<form method="post" action="/hesap/moderasyon">
+<p><strong>@{{ m.name }}</strong> · {{ detail }}</p>
+<input type="hidden" name="target" value="{{ m.id }}">
+<input type="hidden" name="operation" value="{{ operation }}">
+{% if device %}<input type="hidden" name="device" value="{{ device.id }}">{% endif %}
+{% if operation=='suspend' %}
+<label>Askı süresi<select required name="duration">
+<option value="">Süre seç</option><option value="hour">1 saat</option><option value="day">1 gün</option>
+<option value="week">7 gün</option><option value="month">30 gün</option>
+<option value="permanent">Kalıcı · Yönetici kaldırana kadar</option></select></label>
+{% endif %}
+{{ password() }}
+<button>{{ button }}</button>
+</form></details>
+{% endmacro %}
+<div class="settings">
+<header><a href="/" class="logo"><span>B</span> Bibliotheca</a><a href="/">← Kitaplığa dön</a></header>
+<div class="layout">
+<aside>
+<div class="portrait">{% if profile.has_avatar %}<img src="/profil/fotograf" alt="">{% else %}{{ (profile.display_name or profile.name)[:1]|upper }}{% endif %}</div>
+<h2>{{ profile.display_name or profile.name }}</h2>
+<p>@{{ profile.name }} · {{ 'Yönetici' if profile.role=='admin' else 'Üye' }}</p>
+<nav>
+<a href="/hesap" {% if not management %}aria-current="page"{% endif %}>Hesap ayarları</a>
+{% if profile.role=='admin' %}<a href="/yonetim" {% if management %}aria-current="page"{% endif %}>Yönetici paneli</a>{% endif %}
+</nav>
+</aside>
+<main>
+<small>BIBLIOTHECA</small>
+<h1>{{ 'Yönetici paneli' if management else 'Hesap ayarları' }}</h1>
+{% for category, message in get_flashed_messages(with_categories=true) %}
+<p role="status" class="notice {{ category }}">{{ message }}</p>
+{% endfor %}
+{% if management %}
+<div class="counts">
+{% for number, label in [(members|length,'Hesap'),(admins,'Yönetici'),(books,'Kitap')] %}
+<div><strong>{{ number }}</strong>{{ label }}</div>
+{% endfor %}
+</div>
+<section>
+<h2>Giriş ve oturum takibi</h2>
+<p>IP, sunucunun gördüğü bağlantı adresidir. Aynı adresi birden fazla kişi kullanabilir. Açık oturum, kullanıcının şu anda çevrimiçi olduğunu göstermez.</p>
+<label class="search">Oturum ve hareket ara<input id="searchActivity" type="search" placeholder="Kullanıcı adı veya IP adresi"></label>
+<details class="audit">
+<summary>Hesap hareketleri · {{ events|length }} kayıt</summary>
+<p>Son 30 günün en yeni 100 kaydı. IP, sunucuya bağlanan adresi gösterir.</p>
+{% for e in events %}
+<div class="audit-row" data-activity="{{ e.actor or '' }} {{ e.target or '' }} {{ e.ip }}">
+<div><strong>{{ e.event }}</strong> · {{ e.actor or 'Bilinmeyen hesap' }}{% if e.target %} → {{ e.target }}{% endif %}
+<p>{{ e.device }} · <code>{{ e.ip }}</code></p></div>
+<time data-stamp="{{ e.created }}">{{ e.created|session_date }}</time>
+</div>
+{% else %}<p>Henüz kayıt yok.</p>{% endfor %}
+</details>
+<h3>Açık oturumlar</h3>
+{% for m in members %}{% for d in sessions.get(m.id, []) %}
+<div class="device admin-device" data-activity="{{ m.name }} {{ d.login_ip or '' }}">
+<div class="user"><strong>@{{ m.name }} · {{ d.device }}</strong><b>{{ 'Bu cihaz' if d.here else 'Açık' }}</b></div>
+<p>Giriş IP’si <code>{{ d.login_ip or 'Kayıt yok' }}</code></p>
+<p>Giriş <time data-stamp="{{ d.created }}">{{ d.created|session_date }}</time> · Son etkinlik <time data-stamp="{{ d.seen }}">{{ d.seen|session_date }}</time></p>
+{% if m.id != profile.id %}
+{{ moderation(m,'single','Bu oturumu kapat','Yalnızca bu cihazda yeniden giriş gerekir.','Oturumu kapatmayı onayla',d) }}
+{% else %}<a href="/hesap">Kendi oturumlarını yönet</a>{% endif %}
+</div>
+{% endfor %}{% endfor %}
+<p id="noSessions" hidden>Eşleşen açık oturum yok.</p>
+</section>
+<section>
+<h2>Kullanıcılar</h2>
+<p>Yöneticiler kitap ekleyebilir, düzenleyebilir, silebilir ve diğer üyelerin yetkilerini değiştirebilir.</p>
+<label class="search">Kullanıcı ara<input id="searchUsers" type="search" placeholder="Ad, kullanıcı adı veya e-posta"></label>
+<p hidden id="emptySearch" role="status">Eşleşen kullanıcı bulunamadı.</p>
+{% for m in members %}
+<article>
+<div class="user"><div><strong>{{ m.display_name or m.name }}</strong> <span>@{{ m.name }}</span>
+<p>{{ m.email or 'E-posta yok' }} · {{ 'Doğrulandı' if m.email_verified else 'Doğrulanmadı' }}</p></div>
+<b>{{ 'Yönetici' if m.role=='admin' else 'Üye' }}</b></div>
+{% if m.until_ts is not none %}
+<p class="notice error">Askıda · {% if m.until_ts %}<time data-stamp="{{ m.until_ts }}">{{ m.until_ts|session_date }}</time> tarihine kadar{% else %}Kalıcı{% endif %}</p>
+{% endif %}
+{% if m.id != profile.id %}
+{% if sessions.get(m.id) %}
+{{ moderation(m,'all','Tüm oturumları kapat','Tüm cihazlardan çıkış yapılır. Hesap yeniden giriş yapabilir.','Tüm oturumları kapatmayı onayla') }}
+{% endif %}
+{% if m.until_ts is not none %}
+{{ moderation(m,'restore','Askıyı kaldır','Hesap tekrar giriş yapabilir. Eski oturumlar açılmaz.','Askıyı kaldırmayı onayla') }}
+{% else %}
+{{ moderation(m,'suspend','Hesabı askıya al','Tüm oturumlar kapanır. Süre dolana veya askı kaldırılana kadar giriş yapılamaz.','Askıya almayı onayla') }}
+{% endif %}
+{% endif %}
+{% if m.id == profile.id %}<p>Bu senin hesabın. Kendi rolünü değiştiremezsin.</p>
+{% elif m.email_verified or m.role=='admin' %}
+<details><summary>{{ 'Yönetici yetkisini kaldır' if m.role=='admin' else 'Yönetici yap' }}</summary>
+<form method="post" action="/hesap/rol">
+<p>@{{ m.name }} hesabı {{ 'üye' if m.role=='admin' else 'yönetici' }} olacak. Bu kişinin açık oturumları kapatılacak.</p>
+<input type="hidden" name="target" value="{{ m.id }}">
+<input type="hidden" name="role" value="{{ 'member' if m.role=='admin' else 'admin' }}">
+{{ password() }}
+<button>Rol değişikliğini onayla</button>
+</form></details>
+{% else %}<p>Yetki vermek için önce e-posta doğrulanmalı.</p>{% endif %}
+</article>
+{% endfor %}
+</section>
+{% else %}
+<section>
+<h2>E-posta adresi</h2>
+<p>{{ profile.email or 'E-posta adresi eklenmedi' }}{% if profile.email_verified %} · Doğrulandı{% endif %}</p>
+{% if pending %}
+<form method="post" action="/hesap/dogrula" class="verify">
+{{ csrf() }}
+<p><strong>{{ pending.email }}</strong> adresine gönderilen kodu gir. Kod 5 dakika geçerli. Kalan deneme hakkın {{ 5-pending.attempts }}.</p>
+<label>6 haneli kod<input type="text" name="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required></label>
+<button>Doğrula ve adresi değiştir</button>
+</form>
+{% endif %}
+<details {% if pending %}open{% endif %}><summary>{{ 'Yeni kod iste veya adresi düzelt' if pending else 'E-posta adresini değiştir' }}</summary>
+<form method="post" action="/hesap/kod">
+<label>Yeni e-posta adresin<input type="email" name="email" autocomplete="email" required maxlength="254" value="{{ pending.email if pending else '' }}"></label>
+{{ password() }}
+<p>Doğrulayana kadar mevcut adresin geçerli kalır. Değişiklikten sonra diğer oturumların kapanır.</p>
+<button data-wait="{{ remaining }}">Doğrulama kodu gönder</button>
+</form></details>
+</section>
+<section>
+<h2>Şifre</h2>
+<p>Şifreni değiştirince diğer cihazlardan çıkış yapılır.</p>
+<details><summary>Şifreni değiştir</summary>
+<form method="post" action="/hesap/sifre">
+{{ password() }}
+<label>Yeni şifre · 8–128 karakter<input type="password" name="new" autocomplete="new-password" required minlength="8" maxlength="128"></label>
+<label>Yeni şifreni tekrarla<input type="password" name="repeat" autocomplete="new-password" required minlength="8" maxlength="128"></label>
+<button>Şifreyi güncelle</button>
+</form></details>
+</section>
+<section>
+<h2>Aktif oturumlar · {{ devices|length }}</h2>
+<p>Her tarayıcı ayrı bir oturumdur. Cihaz adları tarayıcı bilgisine göre tahmin edilir.</p>
+{% for d in devices %}
+<article class="device">
+<div class="user"><strong>{{ d.device }}</strong>{% if d.here %}<b>Bu cihaz</b>{% endif %}</div>
+<p>Giriş <time data-stamp="{{ d.created }}">{{ d.created|session_date }}</time> · Son etkinlik <time data-stamp="{{ d.seen }}">{{ d.seen|session_date }}</time></p>
+{% if not d.here %}
+<details><summary>Bu oturumu kapat</summary>
+<form method="post" action="/hesap/oturum-kapat">
+<input type="hidden" name="target" value="{{ d.id }}">
+{{ password() }}
+<button>Oturumu kapat</button>
+</form></details>
+{% endif %}
+</article>
+{% endfor %}
+{% if devices|length > 1 %}
+<p class="device-note">Bu tarayıcı açık kalır. Diğer cihazlarda tekrar giriş gerekir.</p>
+<details><summary>Diğer oturumları kapat</summary>
+<form method="post" action="/hesap/oturumlar">
+{{ password() }}
+<button>Diğer cihazlardan çıkış yap</button>
+</form></details>
+{% endif %}
+</section>
+{% endif %}
+</main>
+</div>
+</div>
+<script src="/static/js/settings.js?v=3"></script>
+</body>
+</html>

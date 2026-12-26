@@ -1,0 +1,11 @@
+.env
+.flask_secret_key
+/database/
+/books/
+/backups/
+__pycache__/
+
+/canli/*
+!/canli/control.py
+!/canli/Canli-Baslat.cmd
+!/canli/Canli-Durdur.cmd

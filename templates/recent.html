@@ -1,0 +1,27 @@
+{% macro entry(book, lead=false) %}
+<button type="button" class="recent-entry{% if lead %} resume{% endif %}"
+        data-page="{{ book.page_number }}" data-pdf-url="{{ url_for('pdf_file', book_id=book.id) }}" data-book-id="{{ book.id }}"
+        data-book-title="{{ book.title }}">
+    <img src="{{ url_for('book_cover', book_id=book.id, size='card', v=6) }}" alt="" decoding="async" loading="lazy">
+    <span class="recent-meta">
+        {% if lead %}<span class="eyebrow">OKUMAYA DEVAM ET</span>{% endif %}
+        <strong>{{ book.title }}</strong>
+        <span>{{ book.author }}</span>
+        {% if book.total %}
+        <progress value="{{ book.page_number }}" max="{{ book.total }}" aria-label="Okuma ilerlemesi"></progress>
+        <span>Sayfa {{ book.page_number }} / {{ book.total }} · %{{ (100 * book.page_number / book.total)|round|int }}</span>
+        {% else %}<span>Sayfa {{ book.page_number }}</span>{% endif %}
+        <time datetime="{{ book.updated_at|replace(' ', 'T') }}Z">{{ book.updated_at[:10] }}</time>
+    </span>
+    {% if lead %}<span class="resume-btn">Devam et →</span>{% endif %}
+</button>
+{% endmacro %}
+{% if recent %}
+{{ entry(recent[0], true) }}
+<details id="historyList">
+    <summary>Son okunan kitaplar · {{ recent|length }}</summary>
+    <div class="history-grid">{% for book in recent %}{{ entry(book) }}{% endfor %}</div>
+</details>
+{% else %}
+<p class="history-empty">İlk kitabını açtığında burada kaldığın sayfayı ve son okuduğun kitapları göreceksin.</p>
+{% endif %}

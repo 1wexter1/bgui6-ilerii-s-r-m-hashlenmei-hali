@@ -1,0 +1,22 @@
+const vm=require('node:vm'),assert=require('node:assert/strict');
+const events={},calls=[],page={book:1,page:2};
+let now=0,run,focus=true;
+const window={addEventListener:(k,f)=>events[k]=f,removeEventListener:k=>delete events[k]};
+const document={body:{dataset:{serverEpoch:1700000000}},...window,getElementById:()=>({}),hasFocus:()=>focus};
+const ctx={window,document,performance:{now:()=>now},setInterval:f=>run=f,clearInterval:()=>run=null,
+    fetch:async (url,opts)=>{calls.push(JSON.parse(opts.body));return {ok:true,json:async()=>({})}}};
+vm.runInNewContext(require('fs').readFileSync('static/js/statistics.js','utf8'),ctx);
+const tracker=ctx.bindStatistics('test',()=>({...page}),async data=>calls.push(data),()=>false);
+const advance=n=>{while(n--){now+=1000;run()}};
+tracker.start();
+advance(5);page.page=8;advance(5);
+assert.equal(calls[0].page,0);assert.equal(calls[0].ended,1700000010);
+advance(5);assert.equal(calls[1].page,8);
+document.hidden=true;advance(12);document.hidden=false;
+focus=false;advance(11);assert.equal(calls.length,2);
+focus=true;advance(300);const before=calls.length;
+advance(60);assert.equal(calls.length,before);
+events.keydown();advance(3);tracker.stop();
+assert.equal(calls.at(-1).seconds,3);
+assert.equal(run,null);
+console.log('Görünürlük, odak, hareketsizlik, sayfa bekleme ve kapanış geçti.');

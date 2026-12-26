@@ -1,0 +1,23 @@
+#readingStats{width:min(610px,94vw);max-height:90dvh;margin:auto;overflow:auto;padding:clamp(15px,4vw,28px);border:1px solid var(--border);border-radius:var(--radius);background:var(--surface);color:var(--text);font:calc(14px * var(--ui-scale,1))/1.5 system-ui}
+#readingStats::backdrop{background:#08090bbc;backdrop-filter:blur(5px)}
+#readingStats header,#readingStats h3,#readingStats .meterLabel{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+#readingStats h2{font:normal 1.85em var(--heading);margin:4px 0}
+#readingStats h3{font:normal 1.32em var(--heading);margin-bottom:12px}
+#readingStats section,#readingStats details{border-top:1px solid var(--border);margin-top:18px;padding-top:16px}
+#readingStats small,#readingStats p,#readingStats .statsPeriods span{color:var(--muted);font:normal .88em/1.45 system-ui}
+#readingStats p{margin:10px 0}
+#readingStats summary{color:var(--accent);cursor:pointer}
+.statsPeriods,#statsForm{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.statsPeriods>div{padding:12px 6px;background:var(--bg);border-radius:var(--radius);text-align:center}
+.statsPeriods strong{display:block;color:var(--accent);font:normal 1.35em var(--heading);margin:6px 0}
+#statsChart{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center;font-size:.86em}
+#statsChart div{display:flex;flex-direction:column;justify-content:end;align-items:center;gap:5px;overflow-wrap:anywhere}
+#statsChart i{width:50%;background:var(--accent);opacity:.65;border-radius:5px 5px 1px 1px}
+#statsChart div:last-child i{opacity:1}
+#statsChart div:last-child{color:var(--accent)}
+#statsForm{align-items:end;margin:14px 0 6px}
+#statsForm input{display:block;width:100%;min-width:0;padding:9px;border:1px solid var(--border);border-radius:7px;color:var(--text);background:var(--bg);font:inherit}
+#statsForm button{background:var(--accent);color:var(--on-accent);min-height:40px}
+#statsMeters progress{display:block;width:100%;height:8px;margin:6px 0 12px;accent-color:var(--accent)}
+#statsMeters b{color:var(--accent)}
+@media(max-width:480px){#statsForm{grid-template-columns:1fr 1fr}#statsForm button{grid-column:1/-1}.statsPeriods strong{font-size:1.05em}#statsChart{font-size:.74em}}

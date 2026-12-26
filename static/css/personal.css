@@ -1,0 +1,34 @@
+
+.collectionTools,.collectionHead,#collectionForm,#collectionList>div{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.collectionHead,#collectionList>div{justify-content:space-between}
+.collectionTools select{max-width:min(210px,55vw)}
+.shelfAction,#collectionName{background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:7px;padding:9px 12px;font:14px system-ui}
+.shelfAction{cursor:pointer}
+.shelfAction:is(:hover,[aria-pressed=true]){color:var(--accent);border-color:var(--accent)}
+#collectionDialog{margin:auto;width:min(510px,94vw);max-height:85dvh;padding:22px;border:1px solid var(--border);border-radius:var(--radius);background:var(--bg);color:var(--text);overflow-wrap:anywhere}
+#collectionDialog::backdrop{background:#0009}
+#collectionDialog h2{font:25px Georgia}
+#collectionDialog p,#collectionList{color:var(--muted);font:14px/1.5 system-ui;margin:12px 0}
+#collectionName{min-width:0;flex:1;background:var(--surface);font-size:16px}
+#collectionList>div{padding:10px 0;border-top:1px solid var(--border)}
+#collectionList span{flex:1;min-width:95px;color:var(--text)}
+.typePanel,.pdfSizing{padding:14px 0;border-bottom:1px solid var(--border);font:14px/1.45 system-ui}
+.typePanel input,.pdfSizing input{display:block;width:100%;margin:12px 0;accent-color:var(--accent)}
+.typePanel output,.pdfSizing output{float:right}
+.pdfSizing small{display:block;color:var(--reader-muted);margin:7px 0}
+#typeSample{font:calc(18px * var(--ui-scale))/1.4 Georgia;margin:10px 0}
+html[data-resized] :is(.reader-setting-row small,.reader-footer){font-size:calc(10px * var(--ui-scale))!important}
+html[data-resized] :is(.reader-drawer-tab,.reader-subtitle){font-size:calc(11px * var(--ui-scale))!important}
+html[data-resized] :is(.book-author,.reader-setting-row strong,.reader-annotation-card p,.reader-annotation-card blockquote,.reader-tool-button,.reader-muted,.reader-page-indicator,.shelf-category){font-size:calc(12px * var(--ui-scale))!important}
+html[data-resized] :is(#archiveSummary dt,#archivePublication dt,#themePanel p,.themeName,.category-button){font-size:calc(13px * var(--ui-scale))!important}
+html[data-resized] :is(.nav-link,.readingState,.readingState select,.shelfAction,.archiveActions button,#archiveSummary,.recent-meta,.pdfSizing,.typePanel,#collectionList span){font-size:calc(14px * var(--ui-scale))!important}
+html[data-resized] :is(.book-title){font-size:calc(15px * var(--ui-scale))!important}
+html[data-resized] :is(.reader-book-title,#archivePublication dd,#bookSearch){font-size:calc(16px * var(--ui-scale))!important}
+html[data-resized] :is(.as-list .book-title){font-size:calc(18px * var(--ui-scale))!important}
+html[data-resized] #archiveDescription{font-size:calc(19px * var(--ui-scale))}
+html[data-resized] #archiveAuthor{font-size:calc(22px * var(--ui-scale))}
+html[data-resized] .reader-toolbar{flex-wrap:wrap;max-height:32vh;overflow:auto}
+html[data-resized] .reader-toolbar-group{min-width:0}
+html[data-resized] .book-title{height:auto;max-height:none;overflow-wrap:anywhere}
+html[data-resized] .archiveActions button{height:auto;min-height:48px}
+@media(max-width:600px){.collectionTools{width:100%}.collectionTools .readingState{flex:1;min-width:0}.collectionTools select{width:100%}}

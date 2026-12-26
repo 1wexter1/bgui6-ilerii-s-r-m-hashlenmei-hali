@@ -1,0 +1,32 @@
+.paperClip{position:relative;overflow:hidden;flex:none}
+.paperSurface{position:absolute;top:50%;left:50%;transform-origin:center}
+.pageTools{padding:10px 0}
+.wordHead{display:flex;align-items:center;justify-content:space-between;gap:6px;margin:8px 0;flex-wrap:wrap}
+.pageTools .reader-tool-button{flex:1;padding-inline:5px;white-space:nowrap}
+#wordTools{box-sizing:border-box;width:min(480px,94vw);max-height:88dvh;overflow:auto;margin:auto;background:var(--reader-panel);color:var(--reader-text);border:1px solid var(--reader-border);border-radius:16px;padding:18px}
+#wordTools::backdrop{background:#0008}
+#wordTools small,#ocrStatus{display:block;color:var(--reader-muted);margin:9px 0;font:13px/1.5 system-ui}
+#wordTools hr{border:0;border-top:1px solid var(--reader-border);margin:16px 0}
+#wordTools input,#ocrText{box-sizing:border-box;flex:1;min-width:120px;max-width:100%;padding:9px;font:16px/1.5 system-ui;background:var(--reader-panel-2);color:var(--reader-text);border:1px solid var(--reader-border);border-radius:8px}
+#ocrText{display:block;width:100%;margin:10px 0}
+#ocrFind{width:60%}
+@media(max-width:900px){
+ #readerRoot .reader-toolbar{flex-wrap:wrap;padding:4px 8px;gap:4px;justify-content:center}
+ #readerRoot .reader-toolbar-group{max-width:100%;flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;gap:5px}
+ #readerRoot .reader-toolbar-group>*{flex-shrink:0}
+ #readerRoot .reader-highlight-palette{order:5}
+ #readerRoot .reader-highlight-color{width:26px;height:26px;flex-basis:26px}
+ #readerRoot .reader-tool-button,#readerRoot .reader-drawer-tab{min-height:38px}
+ #readerRoot .reader-header .reader-icon-button{width:36px;height:38px;flex-basis:36px}
+ #readerRoot .reader-header>:first-child{min-width:0;overflow:hidden}
+ #readerRoot .reader-header-actions{flex-shrink:0}
+ #readerRoot .reader-drawer-tabs{display:grid;grid-template-columns:repeat(2,1fr);flex:none}
+ #readerRoot input:not([type=range]),#readerRoot textarea{font-size:16px}
+ #readerRoot .reader-footer{padding-bottom:max(6px,env(safe-area-inset-bottom))}
+ #readerRoot .reader-header{padding-top:max(6px,env(safe-area-inset-top))}
+}
+@media(max-height:500px) and (orientation:landscape){
+ #readerRoot .reader-toolbar{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start}
+ #readerRoot .reader-toolbar-group{flex:none;max-width:none;overflow:visible}
+ #readerRoot .reader-footer{display:none}
+}

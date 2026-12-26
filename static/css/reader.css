@@ -1,0 +1,137 @@
+
+/* Bibliotheca reader layout fix - vertical scrolling PDF pages */
+.reader-overlay{position:fixed;inset:0;z-index:2000;background:#10110e}
+.reader-overlay[hidden]{display:none!important}
+.reader{--reader-bg:#171813;--reader-panel:#1d1e19;--reader-panel-2:#25261f;--reader-text:#d8d6cc;--reader-muted:#aaa99e;--reader-border:#393a31;--reader-accent:#c5a66b;position:relative;width:100%;height:100%;min-height:0;display:flex;flex-direction:column;overflow:hidden;background:var(--reader-bg);color:var(--reader-text);font-family:Arial,sans-serif}
+.reader[data-theme="light"]{--reader-bg:#eeede8;--reader-panel:#f8f7f2;--reader-panel-2:#e7e5dd;--reader-text:#33342f;--reader-muted:#77786f;--reader-border:#d2d0c7;--reader-accent:#8c6b36}
+.reader-header{flex:0 0 auto;min-height:60px;padding:8px 22px;display:flex;align-items:center;gap:14px;background:var(--reader-panel);border-bottom:1px solid var(--reader-border)}
+.reader-heading{min-width:0;flex:1}.reader-book-title{overflow:hidden;color:var(--reader-text);font-family:Georgia,serif;font-size:16px;text-overflow:ellipsis;white-space:nowrap}.reader-subtitle{margin-top:3px;color:var(--reader-muted);font-size:11px}
+.reader-header-actions{display:flex;align-items:center;gap:7px}.reader-icon-button{width:36px;height:36px;flex:0 0 auto;border:1px solid var(--reader-border);border-radius:8px;background:var(--reader-panel-2);color:var(--reader-text);font-size:19px;cursor:pointer}.reader-icon-button:hover,.reader-tool-button:hover{border-color:var(--reader-accent);color:var(--reader-accent)}
+.reader-toolbar{flex:0 0 auto;min-height:52px;padding:7px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--reader-panel);border-bottom:1px solid var(--reader-border)}.reader-toolbar-group{display:flex;align-items:center;gap:7px;flex-wrap:wrap}.reader-tool-button{min-height:33px;padding:0 10px;border:1px solid var(--reader-border);border-radius:7px;background:var(--reader-panel-2);color:var(--reader-text);font-size:12px;cursor:pointer}.reader-page-indicator{display:flex;align-items:center;gap:6px;color:var(--reader-muted);font-size:12px}.reader-page-indicator input{width:48px;height:32px;border:1px solid var(--reader-border);border-radius:6px;background:var(--reader-bg);color:var(--reader-text);text-align:center}.reader-progress-label,#zoomValue{min-width:38px;color:var(--reader-muted);font-size:11px;text-align:center}
+
+/* Vurgulama renk paleti */
+.reader-highlight-palette{display:inline-flex;align-items:center;gap:5px;margin-left:3px;padding:4px 6px;border:1px solid var(--reader-border);border-radius:8px;background:var(--reader-panel-2)}
+.reader-highlight-color{position:relative;width:19px;height:19px;flex:0 0 19px;padding:0;border:2px solid transparent;border-radius:50%;cursor:pointer;box-shadow:0 0 0 1px #0002;transition:transform .12s ease,border-color .12s ease}
+.reader-highlight-color:hover{transform:scale(1.16)}
+.reader-highlight-color.active{border-color:var(--reader-text);outline:2px solid var(--reader-accent);outline-offset:1px}
+.reader-highlight-color:focus-visible{outline:2px solid var(--reader-accent);outline-offset:3px}
+
+/* Critical: this is the actual scrolling viewport used as IntersectionObserver root. */
+.reader-scroll-area{position:relative;display:block;flex:1 1 auto;min-height:0;width:100%;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;scroll-behavior:smooth;padding:26px 18px 42px;background:radial-gradient(ellipse at center,#25261f 0%,#191a16 62%,#11120f 100%);box-sizing:border-box}
+.reader[data-theme="light"] .reader-scroll-area{background:#deddd7}
+.reader-scroll-area::-webkit-scrollbar{width:9px}.reader-scroll-area::-webkit-scrollbar-track{background:var(--reader-bg)}.reader-scroll-area::-webkit-scrollbar-thumb{border-radius:9px;background:#55564b}
+.reader-pages-list{width:100%;display:flex;flex-direction:column;align-items:center;gap:28px;min-height:100%;}
+/* Keep an unrendered page measurable so lazy rendering can load subsequent pages. */
+.reader-page{position:relative;isolation:isolate;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;flex:0 0 auto;width:100%;min-height:1050px;padding:0 0 34px;box-sizing:border-box;scroll-margin-top:16px}
+.reader-page canvas{position:relative;z-index:0;display:block;flex:0 0 auto;max-width:100%;height:auto;background:#fff;box-shadow:0 12px 38px #0007,0 2px 7px #0005}
+.reader-page-number{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);color:var(--reader-muted);font-size:11px}
+.textLayer{position:absolute;z-index:5;left:50%;top:0;display:block;overflow:hidden;line-height:1;text-align:initial;opacity:1;transform-origin:0 0;transform:translateX(-50%);pointer-events:auto;user-select:text;-webkit-user-select:text;-moz-user-select:text;cursor:text}.textLayer span,.textLayer br{position:absolute;color:transparent;white-space:pre;cursor:text;transform-origin:0 0;pointer-events:auto;user-select:text;-webkit-user-select:text}.textLayer ::selection{background:rgba(197,166,107,.48);color:transparent}
+
+/* Vurgular: yazının altına ince ve yarı saydam çizgi */
+.reader-highlights-layer{position:absolute;z-index:1;left:50%;top:0;pointer-events:none;transform:translateX(-50%)}
+.reader-saved-highlight{position:absolute;background:linear-gradient(to bottom,transparent 0 82%,var(--highlight-color,rgba(239,68,68,.48)) 82% 100%);border-radius:1px;pointer-events:none}
+
+.reader.pdf-dark-enabled .textLayer ::selection{background:rgba(197,166,107,.55)}
+.reader-loading,.reader-error{margin:24px auto;padding:20px;max-width:600px;color:var(--reader-accent);text-align:center}.reader-error{color:#d58e83}
+.reader-footer{flex:0 0 auto;min-height:32px;padding:6px 18px;display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--reader-panel);border-top:1px solid var(--reader-border);color:var(--reader-muted);font-size:10px}
+.reader-drawer-backdrop{position:absolute;inset:0;z-index:20;background:#0008}.reader-drawer-backdrop[hidden]{display:none!important}.reader-drawer{position:absolute;z-index:21;top:0;right:0;bottom:0;width:min(390px,92vw);display:flex;flex-direction:column;background:var(--reader-panel);border-left:1px solid var(--reader-border);box-shadow:-15px 0 40px #0005;transform:translateX(105%);transition:transform .22s ease}.reader-drawer.open{transform:translateX(0)}.reader-drawer-header{min-height:55px;padding:8px 14px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--reader-border)}.reader-drawer-header strong{font-family:Georgia,serif;font-size:15px}.reader-drawer-tabs{display:flex;gap:4px;padding:8px;border-bottom:1px solid var(--reader-border);overflow-x:auto}.reader-drawer-tab{flex:1;min-width:max-content;padding:8px 9px;border:1px solid transparent;border-radius:6px;background:transparent;color:var(--reader-muted);font-size:11px;cursor:pointer}.reader-drawer-tab.active{border-color:var(--reader-border);background:var(--reader-panel-2);color:var(--reader-accent)}.reader-drawer-panel{display:none;min-height:0;overflow:auto;padding:14px}.reader-drawer-panel.active{display:block}.reader-muted{color:var(--reader-muted);font-size:12px;line-height:1.6}.reader-outline,.reader-bookmarks,.reader-annotations{display:flex;flex-direction:column;gap:9px}.reader-bookmark-add{width:100%;padding:9px;border:1px solid var(--reader-border);border-radius:7px;background:var(--reader-panel-2);color:var(--reader-text);cursor:pointer}.reader-setting-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--reader-border)}.reader-setting-row strong,.reader-setting-row small{display:block}.reader-setting-row strong{font-size:12px}.reader-setting-row small{margin-top:4px;color:var(--reader-muted);font-size:10px}.reader-setting-note{margin-top:14px}.reader-switch input{accent-color:var(--reader-accent)}
+.reader-annotation-card{padding:12px;border:1px solid var(--reader-border);border-radius:9px;background:var(--reader-panel-2)}.reader-annotation-head{display:flex;align-items:center;justify-content:space-between;gap:8px;color:var(--reader-accent);font-size:11px}.reader-annotation-head button{border:0;background:transparent;color:#c78d80;font-size:11px;cursor:pointer}.reader-annotation-card blockquote{margin:9px 0;padding-left:9px;border-left:2px solid var(--reader-accent);color:var(--reader-text);font-family:Georgia,serif;font-size:12px;line-height:1.6}.reader-annotation-card p{margin:7px 0;color:var(--reader-muted);font-size:11px;line-height:1.6;white-space:pre-wrap}.reader-annotation-go{margin-top:7px;padding:6px 9px;border:1px solid var(--reader-border);border-radius:5px;background:transparent;color:var(--reader-text);font-size:10px;cursor:pointer}
+@media(max-width:700px){.reader-header{padding:7px 9px;gap:7px}.reader-header-actions{gap:4px}.reader-icon-button{width:32px;height:32px}.reader-book-title{font-size:14px}.reader-toolbar{padding:7px 8px;justify-content:center}.reader-toolbar-group{justify-content:center}.reader-scroll-area{padding:12px 5px 28px}.reader-page{min-height:850px;padding-bottom:28px}.reader-footer{padding:5px 9px;font-size:9px}.reader-footer-hint{display:none}.reader-highlight-palette{gap:4px;padding:4px}.reader-highlight-color{width:17px;height:17px;flex-basis:17px}}
+/* Sayfa çevresi ana paleti izler. PDF filtreleri yalnızca tuvalde kalır. */
+#readerOverlay {background:var(--bg)}
+#readerRoot {
+  --reader-bg:var(--bg);
+  --reader-panel:var(--surface);
+  --reader-panel-2:var(--surface-light);
+  --reader-text:var(--text);
+  --reader-muted:var(--muted);
+  --reader-border:var(--border);
+  --reader-accent:var(--accent);
+}
+#readerRoot .reader-scroll-area {background:var(--reader-bg);scrollbar-color:var(--reader-muted) var(--reader-bg)}
+#readerRoot .reader-scroll-area::-webkit-scrollbar-thumb {background:var(--reader-muted)}
+#readerRoot[data-theme=light] {
+  --reader-bg:color-mix(in srgb,var(--surface),white 84%);
+  --reader-panel:color-mix(in srgb,var(--surface),white 94%);
+  --reader-panel-2:color-mix(in srgb,var(--surface),white 89%);
+  --reader-text:color-mix(in srgb,var(--surface),black 65%);
+  --reader-muted:color-mix(in srgb,var(--surface),#555 80%);
+  --reader-border:color-mix(in srgb,var(--surface),white 68%);
+  --reader-accent:color-mix(in srgb,var(--accent),black 64%);
+}
+#readerRoot .reader-annotation-head button {color:var(--reader-text)}
+
+
+.reader-page canvas.reading-copy{position:absolute;top:0;left:50%;transform:translateX(-50%);pointer-events:none;box-shadow:none}
+#paperControls [hidden],#paperControls[hidden]{display:none}
+#paperControls label{display:block;color:var(--reader-text);font-size:14px;margin:17px 0}
+#paperControls output{float:right;color:var(--reader-muted)}
+#paperControls input{accent-color:var(--reader-accent)}
+#paperControls input[type=range]{display:block;width:100%;margin:8px 0}
+
+#matchInterface{width:100%;margin:12px 0}
+#readingPalettes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:3px}
+#readingPalettes button{position:relative;cursor:pointer;border:1px solid var(--reader-border);border-radius:10px;background:var(--paper);color:var(--ink);font:500 12px system-ui;padding:9px 3px}
+#readingPalettes button::before{content:'Aa';display:block;font:22px Georgia;margin-bottom:3px}
+#readingPalettes button[aria-pressed=true]::after{content:'✓';position:absolute;right:7px;top:5px}
+#readingPalettes button:is(:hover,:focus-visible,[aria-pressed=true]),#matchInterface[aria-pressed=true]{outline:2px solid var(--reader-accent);outline-offset:1px}
+
+#pdfFind:not([hidden]){display:flex;align-items:center;gap:7px;flex-wrap:wrap;padding:9px 16px;background:var(--reader-panel);color:var(--reader-text);border-bottom:1px solid var(--reader-border)}
+#pdfFind[hidden]{display:none}
+#pdfQuery{flex:1;min-width:100px;max-width:440px;background:var(--reader-panel-2);color:var(--reader-text);border:1px solid var(--reader-border);border-radius:8px;padding:9px 12px;font:inherit}
+#pdfQuery:focus{outline:1px solid var(--reader-accent)}
+#pdfFindStatus{flex:1;font-size:12px;color:var(--reader-muted)}
+#pdfFind button:disabled{opacity:.42;cursor:default}
+::highlight(book-result){background-color:rgba(255,185,36,.65)}
+#readerRoot .textLayer .pdf-match{background:rgba(255,185,36,.55)}
+@media(max-width:650px){#pdfFind{padding:7px;gap:4px}#pdfFindStatus{order:1;flex-basis:100%}#readerRoot .reader-header{gap:5px;padding-inline:7px}#readerRoot .reader-header-actions{gap:3px}#readerRoot .reader-header .reader-icon-button{width:30px;flex-basis:30px}}
+
+#readerPanelAnnotations .annotation-tools{position:sticky;top:-14px;background:var(--reader-panel);padding:10px 0;z-index:1}
+.annotation-heading{display:flex;align-items:center;justify-content:space-between;font-size:14px;color:var(--reader-text)}
+#notesFind[aria-expanded=true]{border-color:var(--reader-accent);color:var(--reader-accent)}
+#notesFilters:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin-top:8px}
+#notesFilters input,#notesFilters select{width:100%;min-width:0;background:var(--reader-panel-2);color:var(--reader-text);border:1px solid var(--reader-border);border-radius:8px;padding:9px 7px;font:13px system-ui}
+#notesFilters :focus-visible{outline:2px solid var(--reader-accent);outline-offset:1px}
+#notesCount{grid-column:1/-1;color:var(--reader-muted)}
+.reader-annotation-card{overflow-wrap:anywhere}
+.reader-annotation-card mark{background:var(--reader-accent);color:var(--reader-bg);border-radius:2px}
+
+#readingEditor{width:min(440px,92vw);margin:auto;border:1px solid var(--reader-border);border-radius:16px;background:var(--reader-panel);color:var(--reader-text);padding:22px;box-shadow:0 12px 48px #0006}
+#readingEditor::backdrop{background:#070809a6}
+#readingEditor h3{margin:0 0 18px;font:21px Georgia,serif}
+#readingEditor label,#editorMessage{display:block;color:var(--reader-muted);font-size:13px;margin:9px 0}
+#editorValue{width:100%;padding:11px 12px;font:15px/1.5 system-ui;resize:vertical;box-sizing:border-box;border-radius:8px;color:var(--reader-text);background:var(--reader-panel-2);border:1px solid var(--reader-border)}
+#editorValue:focus{outline:2px solid var(--reader-accent)}
+#readingEditor footer{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}
+#readingEditor #editorSave{background:var(--reader-accent);color:var(--reader-bg)}
+.named-bookmark button{width:auto;overflow-wrap:anywhere;flex-shrink:0}
+.named-bookmark button:first-child{min-width:0;text-align:left}
+.reader-annotation-head strong{margin-right:auto}
+
+/* Tuval boşaltılsa da sayfanın ölçüsü ve kaydırma konumu sabit kalır. */
+.reader-scroll-area{overflow-anchor:none;overflow-x:auto}
+.reader-pages-list{min-width:var(--page-width,100%)}
+.reader-page{height:calc(var(--page-width) * var(--ratio,1.4142) + 34px);min-height:0}
+@media(max-width:700px){.reader-page{height:calc(var(--page-width) * var(--ratio,1.4142) + 28px)}}
+
+.sync-notice{color:var(--accent);background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:6px 10px;font:inherit;cursor:pointer;white-space:normal}
+.sync-notice[hidden],#readerSync:not([hidden])+.reader-footer-hint{display:none}
+#librarySync{margin-bottom:12px}
+
+#readerChrome{flex:none;min-width:0}
+#autoHideTools{flex:none;width:18px;height:18px;cursor:pointer}
+#readerPanelSettings label[for="autoHideTools"]{cursor:pointer;line-height:1.5}
+@media(prefers-reduced-motion:no-preference){
+ #readerChrome{transition:margin-top .2s ease}
+}
+
+/* PDF ve seçim katmanlarını değiştirmeden yalnızca okuma alanını gölgele. */
+#readingGuide{position:absolute;left:0;pointer-events:none;overflow:hidden;z-index:12}
+#readingGuide[hidden],#guideOptions[hidden]{display:none}
+#guideBand{position:absolute;inset-inline:0;box-shadow:0 0 0 200vmax rgb(0 0 0 / 28%);border-block:1px solid color-mix(in srgb,var(--reader-accent) 70%,transparent);box-sizing:border-box}
+#guideGrip{position:absolute;left:0;top:50%;transform:translateY(-50%);display:grid;place-items:center;width:32px;height:32px;border-radius:0 8px 8px 0;background:var(--reader-panel);color:var(--reader-accent);border:1px solid var(--reader-border);font:20px/1 system-ui;cursor:ns-resize;touch-action:none;user-select:none;pointer-events:auto}
+#guideGrip:focus-visible{outline:2px solid var(--reader-accent);outline-offset:-3px}
+#guideToggle{width:18px;height:18px;flex:none}
+#guideOptions{padding:12px 0;border-bottom:1px solid var(--reader-border);font-size:14px}
+#guideHeight{float:right}
+#guideSize{display:block;width:100%;margin:12px 0;accent-color:var(--reader-accent)}
